@@ -96,7 +96,7 @@ You're letting software put paper in mailboxes and spend money doing it. Read th
 
 ## Status
 
-Early. US-only today. Letters, certified letters, and postcards. The managed API, MCP server, self-host gateway, and Click2Mail/Lob adapters are live; additional adapters (PostGrid, Stannp) are next — [CONTRIBUTING.md](CONTRIBUTING.md) has the adapter guide if you want one sooner.
+Early. US-only today. Hosted service: first-class letters and certified mail (postcards are not offered on the hosted service; the self-host package still has postcard tools). The managed API, MCP server, self-host gateway, and Click2Mail/Lob adapters are live; additional adapters (PostGrid, Stannp) are next — [CONTRIBUTING.md](CONTRIBUTING.md) has the adapter guide if you want one sooner.
 
 ## License
 
