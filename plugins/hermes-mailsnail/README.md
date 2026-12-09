@@ -42,14 +42,7 @@ The package marks the `mailsnail` server `untrusted`, so Hermes asks you before 
 
 ## Prices
 
-MailSnail prices mail at its own cost. The proof shows the exact price before you pay. Extra pages and color cost a little more. One-page prices, paid by card:
-
-| Service | Price |
-| --- | --- |
-| First-class letter | $1.51 |
-| Certified Mail | $8.83 |
-| Certified Mail with an electronic return receipt | $11.83 |
-| Certified Mail with the physical green-card return receipt | $14.42 |
+The proof shows the exact price of your letter before you pay. A first-class letter costs the least; Certified Mail costs more, and a return receipt (electronic, or the physical green card) adds to it. Extra pages and color cost a little more. Today's prices are on [mailsnail.dev/pricing](https://mailsnail.dev/pricing?utm_source=hermes).
 
 US addresses only.
 

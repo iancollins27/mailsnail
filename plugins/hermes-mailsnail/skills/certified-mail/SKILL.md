@@ -11,13 +11,13 @@ Certified mail gives the user evidence that a letter was mailed or delivered. Wr
 
 Set `extra_service` on `preview_letter`, so the proof and price already include it.
 
-| `extra_service` | What the sender gets | One-page price by card |
+| `extra_service` | What the sender gets | Cost |
 |---|---|---|
-| `certified` | USPS tracking and proof of mailing | $8.83 |
-| `certified_return_receipt_electronic` | Also a PDF of the recipient's delivery signature | $11.83 |
-| `certified_return_receipt` | Also the physical green card (PS Form 3811), signed on delivery and mailed back to the sender's address | $14.42 |
+| `certified` | USPS tracking and proof of mailing | the lowest of the three |
+| `certified_return_receipt_electronic` | Also a PDF of the recipient's delivery signature | more |
+| `certified_return_receipt` | Also the physical green card (PS Form 3811), signed on delivery and mailed back to the sender's address | the most |
 
-The preview shows the exact price.
+The preview shows the exact price of each, and a preview is free: when the user is choosing between them, make a preview of each and quote its price. The current one-page prices are at https://mailsnail.dev/pricing
 
 **Ask what the lease, contract or law says before choosing.** If it names a delivery method, match it exactly. "Certified mail, return receipt requested" asks for a return receipt, and the physical green card is the traditional form.
 

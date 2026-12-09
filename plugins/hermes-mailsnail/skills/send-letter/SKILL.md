@@ -79,14 +79,9 @@ After the user says they have paid, call `get_letter` with the same `draft_id`. 
 
 ## Prices
 
-MailSnail prices mail at its own cost. The preview always shows the exact price, which is what the user pays. Extra pages and color cost a little more. One-page prices, paid by card:
+The preview always shows the exact price, which is what the user pays. Quote that, never a price from memory. A preview is free, so make one whenever the user asks what a letter would cost.
 
-| Service | Price |
-|---|---|
-| First-class letter | $1.51 |
-| Certified Mail | $8.83 |
-| Certified Mail with an electronic return receipt | $11.83 |
-| Certified Mail with the physical green-card return receipt | $14.42 |
+In order of cost: a first-class letter is the cheapest, Certified Mail costs more, an electronic return receipt adds to that, and the physical green-card return receipt costs the most. Extra pages and color cost a little more. The current one-page prices are at https://mailsnail.dev/pricing
 
 Someone who mails often can open a MailSnail account instead, with a prepaid balance that makes each letter a little cheaper: https://mailsnail.dev/setup?utm_source=hermes has the options.
 
