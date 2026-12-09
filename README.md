@@ -17,7 +17,7 @@ claude mcp add -t http mailsnail https://api.mailsnail.dev/mcp
 # then /mcp → mailsnail → Authenticate, and: "Mail a thank-you letter to my aunt."
 ```
 
-In Claude Desktop or ChatGPT, add `https://api.mailsnail.dev/mcp` as a custom connector. Steps for every app: [mailsnail.dev/setup](https://mailsnail.dev/setup). Running your own Click2Mail or Lob account instead? See [Ways to run it](#ways-to-run-it).
+In Claude, press [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Mailsnail&connectorUrl=https%3A%2F%2Fapi.mailsnail.dev%2Fmcp): it opens Claude's "Add custom connector" form with the name and address filled in, on every plan including Free. In ChatGPT, add `https://api.mailsnail.dev/mcp` as a custom MCP server. In Cursor, press [Add to Cursor](https://cursor.com/en/install-mcp?name=mailsnail&config=eyJ1cmwiOiJodHRwczovL2FwaS5tYWlsc25haWwuZGV2L21jcCJ9). In VS Code, press [Add to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522mailsnail%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.mailsnail.dev%252Fmcp%2522%257D). In Codex, run `codex mcp add mailsnail --url https://api.mailsnail.dev/mcp`, then `codex mcp login mailsnail`. Steps for every app: [mailsnail.dev/setup](https://mailsnail.dev/setup). Running your own Click2Mail or Lob account instead? See [Ways to run it](#ways-to-run-it).
 
 ## Hosted connector and plugins
 
@@ -96,7 +96,7 @@ You're letting software put paper in mailboxes and spend money doing it. Read th
 
 ## Status
 
-Early. US-only today. Letters, certified letters, and postcards. The managed API, MCP server, self-host gateway, and Click2Mail/Lob adapters are live; additional adapters (PostGrid, Stannp) are next — [CONTRIBUTING.md](CONTRIBUTING.md) has the adapter guide if you want one sooner.
+Early. US-only today. Hosted service: first-class letters and certified mail (postcards are not offered on the hosted service; the self-host package still has postcard tools). The managed API, MCP server, self-host gateway, and Click2Mail/Lob adapters are live; additional adapters (PostGrid, Stannp) are next — [CONTRIBUTING.md](CONTRIBUTING.md) has the adapter guide if you want one sooner.
 
 ## License
 

@@ -29,16 +29,9 @@ You pay only when you send. The first time, Claude gives you a link to a page wh
 
 If you send mail often, you can add funds to a MailSnail balance instead, which makes each letter a little cheaper. Automatic reloads stay off unless you turn them on, and you can turn them off any time by asking Claude.
 
-MailSnail prices mail at its own cost. The preview shows the exact price before anything is charged. Extra pages and color cost a little more.
+The preview shows the exact price of your letter before anything is charged. A first-class letter costs the least; Certified Mail costs more, and a return receipt (electronic, or the physical green card) adds to it. Extra pages and color cost a little more. Today's prices are on [mailsnail.dev/pricing](https://mailsnail.dev/pricing).
 
-| Service (one page) | From a balance | One letter by card |
-|---|---|---|
-| First-class letter | $1.21 | $1.51 |
-| Certified Mail | $8.61 | $8.83 |
-| Certified Mail with an electronic return receipt | $11.64 | $11.83 |
-| Certified Mail with the physical green-card return receipt | $14.27 | $14.42 |
-
-Paying for one letter by card costs a little more only because that one small payment carries the whole card processing fee.
+Paying for one letter by card costs a little more than paying from a balance, because that one small payment carries the whole card processing fee.
 
 US addresses only.
 
@@ -48,7 +41,7 @@ The plugin has no code of its own: only skills (Markdown instructions) and a con
 
 When Claude uses a MailSnail tool, the tool's inputs go to MailSnail at `api.mailsnail.dev`: names and addresses, the letter text or PDF link, and the options you chose. MailSnail never receives your chat history.
 
-To print and mail a letter, MailSnail sends it to a third-party print partner (currently Click2Mail), which hands it to USPS. Card payments are made on Stripe's own pages, and MailSnail never sees your card number. Sign-in is handled by WorkOS.
+To print and mail a letter, MailSnail sends it to a third-party print partner, which hands it to USPS. Card payments are made on Stripe's own pages, and MailSnail never sees your card number. Sign-in is handled by WorkOS. Every company MailSnail uses is named at https://mailsnail.dev/subprocessors.
 
 Privacy policy: https://mailsnail.dev/privacy · Terms: https://mailsnail.dev/terms · Support: hello@mailsnail.dev
 
