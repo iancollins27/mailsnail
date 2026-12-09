@@ -12,7 +12,7 @@
   "repository": "https://github.com/iancollins27/mailsnail",
   "license": "MIT",
   "keywords": ["mail", "letter", "usps", "certified-mail", "postal", "notice"],
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://mailsnail.dev/setup",
   "supportUrl": "https://mailsnail.dev/contact",
   "privacyPolicyUrl": "https://mailsnail.dev/privacy",

@@ -11,5 +11,5 @@
   "repository": "https://github.com/iancollins27/mailsnail",
   "license": "MIT",
   "keywords": ["mail", "letter", "usps", "certified-mail", "postal", "mcp"],
-  "logo": "assets/logo.png"
+  "logo": ".claude-plugin/icon.png"
 }

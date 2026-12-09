@@ -15,13 +15,13 @@ This skill uses the MailSnail connector's tools, such as `preview_letter` and `s
 
 Set `extra_service` on `preview_letter`, so the proof and price already include it.
 
-| `extra_service` | What the sender gets | From a balance | One letter by card |
-|---|---|---|---|
-| `certified` | USPS tracking and proof of mailing | $8.61 | $8.83 |
-| `certified_return_receipt_electronic` | Also a PDF of the recipient's delivery signature | $11.64 | $11.83 |
-| `certified_return_receipt` | Also the physical green card (PS Form 3811), signed on delivery and mailed back to the sender's address | $14.27 | $14.42 |
+| `extra_service` | What the sender gets | Cost |
+|---|---|---|
+| `certified` | USPS tracking and proof of mailing | the lowest of the three |
+| `certified_return_receipt_electronic` | Also a PDF of the recipient's delivery signature | more |
+| `certified_return_receipt` | Also the physical green card (PS Form 3811), signed on delivery and mailed back to the sender's address | the most |
 
-Prices are for one page; the preview shows the exact price. Paying for one letter by card costs a little more than paying from a MailSnail balance, because that one payment carries the whole card fee.
+The preview shows the exact price of each, and a preview is free: when the user is choosing between them, make a preview of each and quote its price. Paying for one letter by card costs a little more than paying from a MailSnail balance, because that one payment carries the whole card fee. The current one-page prices are at https://mailsnail.dev/pricing
 
 **Ask what the lease, contract or law says before choosing.** If it names a delivery method, match it exactly. "Certified mail, return receipt requested" asks for a return receipt, and the physical green card is the traditional form.
 

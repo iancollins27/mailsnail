@@ -106,14 +106,9 @@ None of these charges anything. There is no tool that charges a card on demand. 
 
 ## Prices
 
-MailSnail prices mail at its own cost. The preview always shows the exact price, which is what the user pays. Extra pages and color cost a little more. These are the one-page prices:
+The preview always shows the exact price, which is what the user pays: `amount_cents` from a balance and `pay_per_letter_cents` for one letter by card. Quote those, never a price from memory. A preview is free, so make one whenever the user asks what a letter would cost.
 
-| Service | From a balance | One letter by card |
-|---|---|---|
-| First-class letter | $1.21 | $1.51 |
-| Certified Mail | $8.61 | $8.83 |
-| Certified Mail with an electronic return receipt | $11.64 | $11.83 |
-| Certified Mail with the physical green-card return receipt | $14.27 | $14.42 |
+In order of cost: a first-class letter is the cheapest, Certified Mail costs more, an electronic return receipt adds to that, and the physical green-card return receipt costs the most. Extra pages and color cost a little more. Paying for one letter by card costs a little more than paying from a balance, because that one payment carries the whole card fee. The current one-page prices are at https://mailsnail.dev/pricing
 
 ## Don't
 
