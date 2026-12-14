@@ -1,12 +1,12 @@
-<img src="assets/logo.png" width="120" alt="Mailsnail" />
+<img src="assets/logo.png" width="120" alt="MailSnail" />
 
-# Mailsnail
+# MailSnail
 
 [![smoke](https://github.com/iancollins27/mailsnail/actions/workflows/smoke.yml/badge.svg)](https://github.com/iancollins27/mailsnail/actions/workflows/smoke.yml)
 
 **Open-source, provider-agnostic physical mail for AI agents.**
 
-Agents have every channel except one. They can email, text, call, and post to every feed — but until now, putting a real, postmarked envelope in a mailbox meant a human signing up for a print-provider account, provisioning API keys, and wiring billing. Mailsnail closes that gap:
+Agents have every channel except one. They can email, text, call, and post to every feed — but until now, putting a real, postmarked envelope in a mailbox meant a human signing up for a print-provider account, provisioning API keys, and wiring billing. MailSnail closes that gap:
 
 - **Nothing to install.** Add one URL to Claude, ChatGPT, Cursor or any MCP client and sign in. Pay for one letter by card or fund a balance, priced at our cost: from $1.21 first-class and $8.61 certified, no subscription. Agents that can mint a Stripe Shared Payment Token can also pay per piece with no account, over the [Machine Payments Protocol](https://docs.stripe.com/payments/machine/mpp) (HTTP 402).
 - **No lock-in, ever.** The provider layer is open and swappable: bring your own Click2Mail or Lob account, self-host the whole gateway, or chain providers for failover. The managed service is a convenience, not a cage.
@@ -17,7 +17,7 @@ claude mcp add -t http mailsnail https://api.mailsnail.dev/mcp
 # then /mcp → mailsnail → Authenticate, and: "Mail a thank-you letter to my aunt."
 ```
 
-In Claude, press [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Mailsnail&connectorUrl=https%3A%2F%2Fapi.mailsnail.dev%2Fmcp): it opens Claude's "Add custom connector" form with the name and address filled in, on every plan including Free. In ChatGPT, add `https://api.mailsnail.dev/mcp` as a custom MCP server. In Cursor, press [Add to Cursor](https://cursor.com/en/install-mcp?name=mailsnail&config=eyJ1cmwiOiJodHRwczovL2FwaS5tYWlsc25haWwuZGV2L21jcCJ9). In VS Code, press [Add to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522mailsnail%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.mailsnail.dev%252Fmcp%2522%257D). In Codex, run `codex mcp add mailsnail --url https://api.mailsnail.dev/mcp`, then `codex mcp login mailsnail`. Steps for every app: [mailsnail.dev/setup](https://mailsnail.dev/setup). Running your own Click2Mail or Lob account instead? See [Ways to run it](#ways-to-run-it).
+In Claude, press [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=MailSnail&connectorUrl=https%3A%2F%2Fapi.mailsnail.dev%2Fmcp): it opens Claude's "Add custom connector" form with the name and address filled in, on every plan including Free. In ChatGPT, add `https://api.mailsnail.dev/mcp` as a custom MCP server. In Cursor, press [Add to Cursor](https://cursor.com/en/install-mcp?name=mailsnail&config=eyJ1cmwiOiJodHRwczovL2FwaS5tYWlsc25haWwuZGV2L21jcCJ9). In VS Code, press [Add to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522mailsnail%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.mailsnail.dev%252Fmcp%2522%257D). In Codex, run `codex mcp add mailsnail --url https://api.mailsnail.dev/mcp`, then `codex mcp login mailsnail`. Steps for every app: [mailsnail.dev/setup](https://mailsnail.dev/setup). Running your own Click2Mail or Lob account instead? See [Ways to run it](#ways-to-run-it).
 
 ## Hosted connector and plugins
 
@@ -35,9 +35,9 @@ The quickest start needs no install. Add `https://api.mailsnail.dev/mcp` as a cu
 | Package | What it is |
 |---|---|
 | [`mailsnail`](packages/mailsnail) | MCP server — 11 tools (`doctor`, `verify_address`, `preview_letter`, `send_letter`, `send_postcard`, `get_balance`, `top_up`, `get_letter`, `get_postcard`, `list_letters`, `cancel_letter`) over any provider below. Works in Claude Code, Claude Desktop, Cursor, Codex CLI, OpenAI Agents SDK. |
-| [`@mailsnail/core`](packages/core) | Provider-agnostic core: adapters (Click2Mail, Lob, any Mailsnail gateway), multi-provider failover router, request validation. Zero dependencies. |
+| [`@mailsnail/core`](packages/core) | Provider-agnostic core: adapters (Click2Mail, Lob, any MailSnail gateway), multi-provider failover router, request validation. Zero dependencies. |
 | [`@mailsnail/gateway`](packages/gateway) | Self-hostable REST API: BYO provider credentials, `body_text`→PDF rendering, proofs, invocation logging. The managed service at `api.mailsnail.dev` runs the same wire protocol. |
-| [`spec/`](spec) | The provider-neutral mail-piece schema + the failover-safety contract. Implement it and anything — including a print shop — becomes a Mailsnail-compatible node. |
+| [`spec/`](spec) | The provider-neutral mail-piece schema + the failover-safety contract. Implement it and anything — including a print shop — becomes a MailSnail-compatible node. |
 
 ## Ways to run it
 
@@ -77,7 +77,7 @@ export NODE_USE_ENV_PROXY=1        # Node >= 22.21
 export HTTPS_PROXY=http://proxy.example:8080
 ```
 
-or install `undici` alongside `mailsnail` (`npm i undici`) and Mailsnail routes through `HTTPS_PROXY`/`HTTP_PROXY`/`ALL_PROXY` itself, honoring `NO_PROXY`. `mailsnail doctor` tells you which of these is actually in effect.
+or install `undici` alongside `mailsnail` (`npm i undici`) and MailSnail routes through `HTTPS_PROXY`/`HTTP_PROXY`/`ALL_PROXY` itself, honoring `NO_PROXY`. `mailsnail doctor` tells you which of these is actually in effect.
 
 **TLS-inspecting proxy?** Point `NODE_EXTRA_CA_CERTS` at your organization's CA bundle.
 
