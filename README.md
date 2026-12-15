@@ -4,20 +4,27 @@
 
 [![smoke](https://github.com/iancollins27/mailsnail/actions/workflows/smoke.yml/badge.svg)](https://github.com/iancollins27/mailsnail/actions/workflows/smoke.yml)
 
-**Open-source, provider-agnostic physical mail for AI agents.**
+**Real USPS letters and Certified Mail from AI agents.** A hosted MCP server with three addresses, and the open-source, provider-agnostic gateway behind it that you can self-host.
 
 Agents have every channel except one. They can email, text, call, and post to every feed — but until now, putting a real, postmarked envelope in a mailbox meant a human signing up for a print-provider account, provisioning API keys, and wiring billing. MailSnail closes that gap:
 
-- **Nothing to install.** Add one URL to Claude, ChatGPT, Cursor or any MCP client and sign in. Pay for one letter by card or fund a balance, priced at our cost: from $1.21 first-class and $8.61 certified, no subscription. Agents that can mint a Stripe Shared Payment Token can also pay per piece with no account, over the [Machine Payments Protocol](https://docs.stripe.com/payments/machine/mpp) (HTTP 402).
-- **No lock-in, ever.** The provider layer is open and swappable: bring your own Click2Mail or Lob account, self-host the whole gateway, or chain providers for failover. The managed service is a convenience, not a cage.
+- **Three ways in, nothing to install.**
+  - **No account:** `https://api.mailsnail.dev/guest/mcp`. The agent checks the address (`verify_address`), makes a free PDF proof with the exact price (`preview_letter`), and the person pays for that one letter by card on a link (`send_letter`). No sign-in, no card saved.
+  - **API key, for unattended agents:** `https://api.mailsnail.dev/key/mcp`. `POST https://api.mailsnail.dev/v1/accounts` returns a key; a prepaid balance is the spending cap. A free `msk_test_` key checks addresses and makes proofs and never prints, mails or charges anything.
+  - **Sign in:** `https://api.mailsnail.dev/mcp` (OAuth) for Claude, ChatGPT, Cursor, VS Code and Codex; letters draw on a prepaid balance.
+- **Certified Mail with proof.** USPS tracking on every certified letter, and a return receipt either electronic (the signature PDF, linked from `get_letter` after delivery) or the physical green card.
+- **Priced at our cost, no subscription, no minimum.** One page today: First-Class $1.51 by card or $1.21 from a balance; Certified $8.83 / $8.61; with electronic return receipt $11.83 / $11.64; with the green card $14.42 / $14.27. The proof always shows the exact price before anything is charged. Full table: [mailsnail.dev/pricing](https://mailsnail.dev/pricing).
+- **No lock-in, ever.** The provider layer is open and swappable: self-host the whole gateway against your own print-provider account, or chain providers for failover. The managed service is a convenience, not a cage.
 - **Built for compliance mail.** Certified letters with `extra_service: "certified"` — the mail that legally *must* be physical (preliminary lien notices, legal notices) and must not miss its deadline because one print API had a bad day.
 
 ```bash
-claude mcp add -t http mailsnail https://api.mailsnail.dev/mcp
-# then /mcp → mailsnail → Authenticate, and: "Mail a thank-you letter to my aunt."
+# no account, the person pays per letter by card
+claude mcp add -t http mailsnail https://api.mailsnail.dev/guest/mcp
+# or sign in: claude mcp add -t http mailsnail https://api.mailsnail.dev/mcp, then /mcp → mailsnail → Authenticate
+# then: "Mail a thank-you letter to my aunt."
 ```
 
-In Claude, press [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=MailSnail&connectorUrl=https%3A%2F%2Fapi.mailsnail.dev%2Fmcp): it opens Claude's "Add custom connector" form with the name and address filled in, on every plan including Free. In ChatGPT, add `https://api.mailsnail.dev/mcp` as a custom MCP server. In Cursor, press [Add to Cursor](https://cursor.com/en/install-mcp?name=mailsnail&config=eyJ1cmwiOiJodHRwczovL2FwaS5tYWlsc25haWwuZGV2L21jcCJ9). In VS Code, press [Add to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522mailsnail%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.mailsnail.dev%252Fmcp%2522%257D). In Codex, run `codex mcp add mailsnail --url https://api.mailsnail.dev/mcp`, then `codex mcp login mailsnail`. Steps for every app: [mailsnail.dev/setup](https://mailsnail.dev/setup). Running your own Click2Mail or Lob account instead? See [Ways to run it](#ways-to-run-it).
+In Claude, press [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=MailSnail&connectorUrl=https%3A%2F%2Fapi.mailsnail.dev%2Fmcp): it opens Claude's "Add custom connector" form with the name and address filled in, on every plan including Free. In ChatGPT, add `https://api.mailsnail.dev/mcp` as a custom MCP server. In Cursor, press [Add to Cursor](https://cursor.com/en/install-mcp?name=mailsnail&config=eyJ1cmwiOiJodHRwczovL2FwaS5tYWlsc25haWwuZGV2L21jcCJ9). In VS Code, press [Add to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522mailsnail%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.mailsnail.dev%252Fmcp%2522%257D). In Codex, run `codex mcp add mailsnail --url https://api.mailsnail.dev/mcp`, then `codex mcp login mailsnail`. Steps for every app: [mailsnail.dev/setup](https://mailsnail.dev/setup). Developers: [mailsnail.dev/developers](https://mailsnail.dev/developers). Running your own print-provider account instead? See [Ways to run it](#ways-to-run-it).
 
 ## Hosted connector and plugins
 
@@ -35,7 +42,7 @@ The quickest start needs no install. Add `https://api.mailsnail.dev/mcp` as a cu
 | Package | What it is |
 |---|---|
 | [`mailsnail`](packages/mailsnail) | MCP server — 11 tools (`doctor`, `verify_address`, `preview_letter`, `send_letter`, `send_postcard`, `get_balance`, `top_up`, `get_letter`, `get_postcard`, `list_letters`, `cancel_letter`) over any provider below. Works in Claude Code, Claude Desktop, Cursor, Codex CLI, OpenAI Agents SDK. |
-| [`@mailsnail/core`](packages/core) | Provider-agnostic core: adapters (Click2Mail, Lob, any MailSnail gateway), multi-provider failover router, request validation. Zero dependencies. |
+| [`@mailsnail/core`](packages/core) | Provider-agnostic core: adapters for two print providers and for any MailSnail gateway, multi-provider failover router, request validation. Zero dependencies. |
 | [`@mailsnail/gateway`](packages/gateway) | Self-hostable REST API: BYO provider credentials, `body_text`→PDF rendering, proofs, invocation logging. The managed service at `api.mailsnail.dev` runs the same wire protocol. |
 | [`spec/`](spec) | The provider-neutral mail-piece schema + the failover-safety contract. Implement it and anything — including a print shop — becomes a MailSnail-compatible node. |
 
@@ -46,7 +53,7 @@ The quickest start needs no install. Add `https://api.mailsnail.dev/mcp` as a cu
 | **hosted connector** (`api.mailsnail.dev/mcp`) | none; you sign in | you, per letter by card or from a balance | people in Claude, ChatGPT, Cursor; zero-setup |
 | **managed** (stdio default) | none | agent, per piece (Stripe SPT) | agents that can mint an SPT |
 | **gateway** | your own, on your server | your provider account | teams; PII stays in your infra |
-| **click2mail / lob** (BYOK) | yours, local env | your provider account | direct control, one provider |
+| **single provider** (BYOK, `MAIL_PROVIDER`) | yours, local env | your provider account | direct control, one provider |
 | **failover chain** | yours, per provider | your provider accounts | mail that must not miss deadlines |
 
 Failover is deliberately conservative: a send moves to the next provider **only** when the failed provider guarantees nothing entered production and no money moved (`safeToRetry` — see [the spec](spec/README.md)). A duplicate certified letter is worse than an error.
@@ -92,11 +99,11 @@ or install `undici` alongside `mailsnail` (`npm i undici`) and MailSnail routes 
 
 ## Why open source
 
-You're letting software put paper in mailboxes and spend money doing it. Read the code. Run it yourself with your own provider account for free. Use managed mode when you'd rather not hold credentials at all. If we ever disappoint you, `MAIL_PROVIDER=click2mail` and your mail keeps moving — that's the deal, and it's enforceable because this repo exists.
+You're letting software put paper in mailboxes and spend money doing it. Read the code. Run it yourself with your own provider account for free. Use managed mode when you'd rather not hold credentials at all. If we ever disappoint you, point `MAIL_PROVIDER` at your own print account and your mail keeps moving — that's the deal, and it's enforceable because this repo exists.
 
 ## Status
 
-Early. US-only today. Hosted service: first-class letters and certified mail (postcards are not offered on the hosted service; the self-host package still has postcard tools). The managed API, MCP server, self-host gateway, and Click2Mail/Lob adapters are live; additional adapters (PostGrid, Stannp) are next — [CONTRIBUTING.md](CONTRIBUTING.md) has the adapter guide if you want one sooner.
+Early. US-only today. Hosted service: first-class letters and certified mail (postcards are not offered on the hosted service; the self-host package still has postcard tools). The managed API, the three hosted MCP addresses, the self-host gateway and two print-provider adapters are live; additional adapters are next — [CONTRIBUTING.md](CONTRIBUTING.md) has the adapter guide if you want one sooner.
 
 ## License
 
