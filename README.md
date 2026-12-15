@@ -3,6 +3,8 @@
 # MailSnail
 
 [![smoke](https://github.com/iancollins27/mailsnail/actions/workflows/smoke.yml/badge.svg)](https://github.com/iancollins27/mailsnail/actions/workflows/smoke.yml)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-iancollins27-mailsnail-40590ca2/badge.svg)](https://www.tensorblock.co/mcp/servers/github-iancollins27-mailsnail-40590ca2)
+
 
 **Open-source, provider-agnostic physical mail for AI agents.**
 
