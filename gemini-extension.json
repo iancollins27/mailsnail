@@ -1,0 +1,11 @@
+{
+  "name": "mailsnail",
+  "version": "1.0.0",
+  "description": "Mail real USPS letters and Certified Mail from Gemini CLI. Free address check and PDF proof; a person pays per letter by card.",
+  "mcpServers": {
+    "mailsnail": {
+      "httpUrl": "https://api.mailsnail.dev/guest/mcp?ref=gemini-cli"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}
