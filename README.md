@@ -3,6 +3,8 @@
 # MailSnail
 
 [![smoke](https://github.com/iancollins27/mailsnail/actions/workflows/smoke.yml/badge.svg)](https://github.com/iancollins27/mailsnail/actions/workflows/smoke.yml)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-iancollins27-mailsnail-40590ca2/badge.svg)](https://www.tensorblock.co/mcp/servers/github-iancollins27-mailsnail-40590ca2)
+
 
 **Real USPS letters and Certified Mail from AI agents.** A hosted MCP server with three addresses, and the open-source, provider-agnostic gateway behind it that you can self-host.
 
