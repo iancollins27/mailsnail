@@ -4,7 +4,7 @@
 
 [![smoke](https://github.com/iancollins27/mailsnail/actions/workflows/smoke.yml/badge.svg)](https://github.com/iancollins27/mailsnail/actions/workflows/smoke.yml)
 
-**Real USPS letters and Certified Mail from AI agents.** A hosted MCP server with three addresses, and the open-source, provider-agnostic gateway behind it that you can self-host.
+**Real USPS letters and Certified Mail from AI agents.** The official MailSnail MCP server, hosted and run by MailSnail, with three addresses, and the open-source, provider-agnostic gateway behind it that you can self-host.
 
 Agents have every channel except one. They can email, text, call, and post to every feed — but until now, putting a real, postmarked envelope in a mailbox meant a human signing up for a print-provider account, provisioning API keys, and wiring billing. MailSnail closes that gap:
 
