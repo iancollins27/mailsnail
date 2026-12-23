@@ -1,0 +1,17 @@
+{
+  "name": "zapier-mailsnail",
+  "version": "1.0.0",
+  "description": "MailSnail on Zapier: verify a US address, preview a letter with its exact price, mail it by USPS First-Class or Certified Mail, track or cancel it.",
+  "main": "index.js",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "zapier-platform-core": "19.4.0"
+  }
+}
