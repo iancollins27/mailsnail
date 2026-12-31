@@ -2,7 +2,7 @@
   "name": "mailsnail",
   "mcpName": "io.github.iancollins27/mailsnail",
   "version": "0.7.0",
-  "description": "MCP server for sending physical mail (USPS letters, postcards, certified mail) from AI agents through your own Click2Mail or Lob account or a self-hosted gateway, with multi-provider failover. Most people want the hosted server instead: https://api.mailsnail.dev/mcp",
+  "description": "Real USPS letters and Certified Mail from AI agents. Most people want the official hosted MailSnail MCP server: https://api.mailsnail.dev/guest/mcp (no account, pay per letter by card), https://api.mailsnail.dev/key/mcp (API key) or https://api.mailsnail.dev/mcp (sign in). This package runs the same tools on your own print-provider account or a self-hosted gateway.",
   "type": "module",
   "bin": {
     "mailsnail": "src/index.js"
@@ -39,7 +39,11 @@
     "cursor",
     "anthropic",
     "open-source",
-    "provider-agnostic"
+    "provider-agnostic",
+    "certified-mail-return-receipt",
+    "usps-letters",
+    "mail-a-letter",
+    "hosted-mcp"
   ],
   "author": "Ian Collins",
   "homepage": "https://mailsnail.dev",
