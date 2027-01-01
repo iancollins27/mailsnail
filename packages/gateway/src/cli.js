@@ -6,6 +6,11 @@
 //
 // MAIL_API_ALLOW_LIVE is honored as an alias of MAIL_ALLOW_LIVE for parity
 // with the managed deployment's env naming.
+//
+// Access: set GATEWAY_API_KEY and every mail route needs it as a Bearer key.
+// Without a key the gateway listens on 127.0.0.1 only and answers only requests
+// addressed to localhost; GATEWAY_HOST can override the address,
+// but a LIVE gateway refuses to start on a network address without a key.
 
 import { createProvider } from "@mailsnail/core";
 import { createGatewayApp } from "./app.js";
@@ -36,10 +41,26 @@ try {
   process.exit(1);
 }
 
-const app = createGatewayApp({ provider, publicBaseUrl: PUBLIC_BASE_URL });
+const API_KEY = (process.env.GATEWAY_API_KEY ?? "").trim() || undefined;
+const HOST = process.env.GATEWAY_HOST || (API_KEY ? "0.0.0.0" : "127.0.0.1");
+const LOOPBACK = new Set(["127.0.0.1", "::1", "localhost"]);
 
-app.listen(PORT, () => {
+if (!API_KEY && !LOOPBACK.has(HOST)) {
+  if (provider.isLive) {
+    console.error(
+      `[mailsnail-gateway] refusing to start LIVE on ${HOST} without GATEWAY_API_KEY: anyone who can reach the port could mail letters on your print account. Set GATEWAY_API_KEY, or listen on 127.0.0.1.`,
+    );
+    process.exit(1);
+  }
   console.error(
-    `[mailsnail-gateway] listening on ${PORT} (provider=${provider.name}, mode=${provider.isLive ? "LIVE" : "TEST"}, public=${PUBLIC_BASE_URL})`,
+    `[mailsnail-gateway] warning: listening on ${HOST} without GATEWAY_API_KEY; anyone who can reach the port can use it. Set GATEWAY_API_KEY before going live.`,
+  );
+}
+
+const app = createGatewayApp({ provider, publicBaseUrl: PUBLIC_BASE_URL, apiKey: API_KEY, localOnly: !API_KEY });
+
+app.listen(PORT, HOST, () => {
+  console.error(
+    `[mailsnail-gateway] listening on ${HOST}:${PORT} (provider=${provider.name}, mode=${provider.isLive ? "LIVE" : "TEST"}, key=${API_KEY ? "required" : "none"}, public=${PUBLIC_BASE_URL})`,
   );
 });
