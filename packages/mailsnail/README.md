@@ -3,9 +3,15 @@
 [![smoke](https://github.com/iancollins27/mailsnail/actions/workflows/smoke.yml/badge.svg)](https://github.com/iancollins27/mailsnail/actions/workflows/smoke.yml)
 [![npm](https://img.shields.io/npm/v/mailsnail.svg)](https://www.npmjs.com/package/mailsnail)
 
-> An MCP server that lets AI agents send physical mail — letters and postcards. Default mode requires no signup: agents pay per piece via Stripe Shared Payment Tokens. Open source and provider-agnostic. Powers [Mailsnail](https://mailsnail.dev).
+> **Real USPS letters and Certified Mail from AI agents.** Most people want the official hosted MailSnail MCP server, not this package. There is nothing to install, and it has three addresses:
+>
+> - **No account:** `https://api.mailsnail.dev/guest/mcp`. The agent checks the address, makes a free PDF proof with the exact price, and the person pays for that one letter by card on a link.
+> - **API key, for unattended agents:** `https://api.mailsnail.dev/key/mcp`. `POST https://api.mailsnail.dev/v1/accounts` returns a key, and a prepaid balance is the spending cap. A free `msk_test_` key makes proofs and never mails or charges.
+> - **Sign in (OAuth):** `https://api.mailsnail.dev/mcp` for Claude, ChatGPT, Cursor, VS Code and Codex.
+>
+> Certified Mail comes with USPS tracking and an electronic (signature PDF) or green-card return receipt. Prices: [mailsnail.dev/pricing](https://mailsnail.dev/pricing). Setup for every app: [mailsnail.dev/setup](https://mailsnail.dev/setup). Developers: [mailsnail.dev/developers](https://mailsnail.dev/developers).
 
-> **Using Claude, ChatGPT or Cursor? You probably want the hosted connector, not this package.** Add `https://api.mailsnail.dev/mcp` as a connector and sign in; there's nothing to install and you pay by card or from a balance. Setup for every app: [mailsnail.dev/setup](https://mailsnail.dev/setup). This package is for bring-your-own Click2Mail/Lob accounts, self-hosted gateways, failover chains, and agents that can mint a Stripe Shared Payment Token.
+This package is the open-source, provider-agnostic MCP server for running mail through **your own** print-provider account, a self-hosted gateway, or a failover chain of providers. Postcard tools exist here for self-hosters only; the hosted service mails letters and Certified Mail.
 
 ```
 agent  ──tools──>  mailsnail  ──HTTPS──>  gateway (Stripe + print provider)  ──USPS──>  mailbox
