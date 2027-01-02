@@ -1,0 +1,63 @@
+name: n8n-publish
+
+# Publishes integrations/n8n-nodes-mailsnail to npm with provenance, as n8n
+# requires of community nodes since May 1, 2026 (published from GitHub Actions,
+# never from a laptop). npm Trusted Publishing (OIDC): no token in this repo.
+#
+# One-time setup on npmjs.com, by the package owner, once the package exists:
+#   package n8n-nodes-mailsnail -> Settings -> Trusted Publisher -> GitHub Actions
+#   Owner iancollins27, Repository mailsnail, Workflow filename n8n-publish.yml
+# The first version of a brand-new package may have to be published once by
+# hand (npm publish --provenance from a signed-in machine) before a trusted
+# publisher can be added; after that every release comes from this file.
+#
+# Release: bump "version" in integrations/n8n-nodes-mailsnail/package.json,
+# commit to main, then push a tag n8n-v<version> (e.g. n8n-v0.1.0).
+
+on:
+  push:
+    tags:
+      - 'n8n-v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: n8n-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: integrations/n8n-nodes-mailsnail
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - name: Upgrade npm (trusted publishing needs >= 11.5.1)
+        run: npm install -g npm@latest
+
+      - name: Check tag matches package version
+        if: github.ref_type == 'tag'
+        run: |
+          set -euo pipefail
+          tag_version="${GITHUB_REF_NAME#n8n-v}"
+          pkg_version=$(node -p "require('./package.json').version")
+          if [ "$tag_version" != "$pkg_version" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match package version $pkg_version"
+            exit 1
+          fi
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npx @n8n/scan-community-package .
+      - run: npm publish --provenance --access public

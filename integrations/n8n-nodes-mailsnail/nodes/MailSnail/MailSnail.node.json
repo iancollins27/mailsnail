@@ -1,0 +1,18 @@
+{
+	"node": "n8n-nodes-mailsnail.mailSnail",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Communication"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://mailsnail.dev/developers?utm_source=n8n#api-key"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/iancollins27/mailsnail/tree/main/integrations/n8n-nodes-mailsnail#readme"
+			}
+		]
+	}
+}
