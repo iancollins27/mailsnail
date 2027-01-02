@@ -12,9 +12,13 @@
 //   GET  /v1/letters/:id         -> provider status
 //   DELETE /v1/letters/:id       -> cancel (provider cancellation windows apply)
 //   POST /v1/postcards           -> send_result
+//
+// With `apiKey` set, every route except /healthz and the proof links needs
+// `Authorization: Bearer <key>` (or `x-api-key`). The MCP client already
+// sends its MAILSNAIL_API_KEY that way.
 
 import express from "express";
-import { randomBytes } from "node:crypto";
+import { randomBytes, createHash, timingSafeEqual } from "node:crypto";
 import {
   validateLetterRequest,
   validatePostcardRequest,
@@ -47,6 +51,40 @@ function sendErrorPayload(err) {
   };
 }
 
+const digest = (v) => createHash("sha256").update(String(v)).digest();
+
+function presentedKey(req) {
+  const auth = req.get("authorization") ?? "";
+  const m = auth.match(/^Bearer\s+(.+)$/i);
+  return m ? m[1].trim() : (req.get("x-api-key") ?? "").trim();
+}
+
+function requireKey(apiKey) {
+  const want = digest(apiKey);
+  return (req, res, next) => {
+    // Open: the health check, and proof links (an unguessable token, opened by a person).
+    if (req.path === "/healthz") return next();
+    if (req.method === "GET" && /^\/v1\/preview\/[^/]+$/.test(req.path)) return next();
+    const got = presentedKey(req);
+    if (got && timingSafeEqual(digest(got), want)) return next();
+    res.status(401).json({
+      error: "unauthorized",
+      message: "This gateway needs its key: send Authorization: Bearer <GATEWAY_API_KEY>.",
+    });
+  };
+}
+
+const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
+
+function requireLocalHost(req, res, next) {
+  const host = (req.get("host") ?? "").toLowerCase().replace(/:\d+$/, "");
+  if (LOCAL_HOSTS.has(host)) return next();
+  res.status(403).json({
+    error: "forbidden_host",
+    message: "This gateway has no GATEWAY_API_KEY, so it answers only requests to localhost.",
+  });
+}
+
 /**
  * Build the gateway express app around a @mailsnail/core provider.
  *
@@ -54,8 +92,11 @@ function sendErrorPayload(err) {
  * @param {object} opts.provider - any core provider (single or FailoverProvider)
  * @param {string} [opts.publicBaseUrl] - external URL proofs are served under
  * @param {(line: object) => void} [opts.log] - invocation log sink (default: stdout JSON lines)
+ * @param {string} [opts.apiKey] - when set, required on every route but /healthz and proof links
+ * @param {boolean} [opts.localOnly] - answer only requests addressed to localhost (the CLI sets
+ *   this when there is no key, so a web page rebound to 127.0.0.1 cannot call it)
  */
-export function createGatewayApp({ provider, publicBaseUrl, log } = {}) {
+export function createGatewayApp({ provider, publicBaseUrl, log, apiKey, localOnly = false } = {}) {
   if (!provider) throw new Error("createGatewayApp requires a provider");
 
   // In-memory stores for the preview -> confirm flow (drafts + hosted proofs).
@@ -64,6 +105,9 @@ export function createGatewayApp({ provider, publicBaseUrl, log } = {}) {
   const proofs = new Map();
 
   const app = express();
+  // Access checks first, so an unauthenticated caller gets nothing parsed or logged.
+  if (localOnly) app.use(requireLocalHost);
+  if (apiKey) app.use(requireKey(apiKey));
   app.use(express.json({ limit: "1mb" }));
   app.use(invocationLogger({ provider, log }));
 

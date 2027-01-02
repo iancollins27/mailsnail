@@ -12,6 +12,7 @@
 // the point of no return — only a 4xx response (C2M rejected it) is safe.
 
 import { ProviderError, NotSupported } from "../errors.js";
+import { fetchPublicPdf } from "../public-fetch.js";
 
 const C2M_BASE_URL = "https://rest.click2mail.com/molpro";
 const CASS_POLL_INTERVAL_MS = 1500;
@@ -284,14 +285,18 @@ ${addrXml}
     }
   }
 
+  // The URL is the caller's: download it only from the public Internet
+  // (see public-fetch.js), never from this host's own network.
   async _fetchPdf(url) {
-    const res = await fetch(url);
-    if (!res.ok)
-      throw new ProviderError(
-        `Failed to fetch file_url (${res.status}): ${url}`,
-        { provider: "click2mail", status: res.status, safeToRetry: true },
-      );
-    return Buffer.from(await res.arrayBuffer());
+    try {
+      return await fetchPublicPdf(url);
+    } catch (err) {
+      throw new ProviderError(err.message, {
+        provider: "click2mail",
+        status: err.status ?? 400,
+        safeToRetry: true,
+      });
+    }
   }
 
   async _normalizedAddress(listId) {

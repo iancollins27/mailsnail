@@ -177,3 +177,63 @@ test("get and cancel letter round-trip", async () => {
   const del = await fetch(`${base}/v1/letters/job-1`, { method: "DELETE" });
   assert.equal((await del.json()).cancelled, true);
 });
+
+test("with apiKey: mail routes refuse a missing or wrong key", async () => {
+  const provider = fakeProvider();
+  const { base } = await start(provider, { apiKey: "s3cret-key" });
+  const none = await post(base, "/v1/letters", { to: addr, from: addr, body_text: "x" });
+  assert.equal(none.status, 401);
+  assert.equal(none.body.error, "unauthorized");
+  const wrong = await fetch(`${base}/v1/verify`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: "Bearer nope" },
+    body: JSON.stringify({ address_line1: "123 Main St" }),
+  });
+  assert.equal(wrong.status, 401);
+  const del = await fetch(`${base}/v1/letters/job-1`, { method: "DELETE" });
+  assert.equal(del.status, 401);
+  assert.equal(provider.calls.length, 0);
+});
+
+test("with apiKey: Bearer or x-api-key lets the call through", async () => {
+  const provider = fakeProvider();
+  const { base } = await start(provider, { apiKey: "s3cret-key" });
+  const bearer = await fetch(`${base}/v1/letters`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: "Bearer s3cret-key" },
+    body: JSON.stringify({ to: addr, from: addr, body_text: "x" }),
+  });
+  assert.equal(bearer.status, 200);
+  const header = await fetch(`${base}/v1/letters/job-1`, { headers: { "x-api-key": "s3cret-key" } });
+  assert.equal(header.status, 200);
+});
+
+test("with apiKey: healthz and proof links stay open", async () => {
+  const { base } = await start(fakeProvider(), { apiKey: "s3cret-key" });
+  assert.equal((await fetch(`${base}/healthz`)).status, 200);
+  // An unknown proof token is 404, not 401: the link itself is the credential.
+  assert.equal((await fetch(`${base}/v1/preview/not-a-token`)).status, 404);
+});
+
+test("without apiKey the app stays open (the CLI binds it to 127.0.0.1)", async () => {
+  const { base } = await start(fakeProvider());
+  const res = await post(base, "/v1/verify", { address_line1: "123 Main St" });
+  assert.equal(res.status, 200);
+});
+
+test("localOnly: answers localhost, refuses any other Host (DNS rebinding)", async () => {
+  const provider = fakeProvider();
+  const { base } = await start(provider, { localOnly: true });
+  const ok = await post(base, "/v1/verify", { address_line1: "123 Main St" });
+  assert.equal(ok.status, 200);
+  const { request } = await import("node:http");
+  const status = await new Promise((resolve, reject) => {
+    const u = new URL(`${base}/v1/letters`);
+    const r = request({ host: u.hostname, port: u.port, path: u.pathname, method: "POST",
+      headers: { Host: "attacker.example", "Content-Type": "application/json" } }, (res) => { res.resume(); resolve(res.statusCode); });
+    r.on("error", reject);
+    r.end(JSON.stringify({ to: addr, from: addr, body_text: "x" }));
+  });
+  assert.equal(status, 403);
+  assert.equal(provider.calls.filter(([o]) => o === "sendLetter").length, 0);
+});
